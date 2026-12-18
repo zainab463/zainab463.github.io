@@ -130,6 +130,16 @@
   .project .link { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; align-self: start; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; transition: all .2s; }
   .project:hover .link { color: var(--violet); border-color: var(--violet); }
 
+  /* Certifications */
+  .certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .cert { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px; transition: border-color .25s, transform .25s; }
+  .cert:hover { border-color: var(--violet); transform: translateY(-2px); }
+  .cert .issuer { font-family: var(--mono); font-size: 12.5px; color: var(--violet); }
+  .cert h3 { font-size: 19px; font-weight: 700; }
+  .cert .meta { color: var(--muted); font-size: 14px; }
+  .cert .id { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .cert .verify { margin-top: 8px; font-family: var(--mono); font-size: 13px; color: var(--violet); }
+
   /* Timeline */
   .timeline { border-left: 1px solid var(--line); margin-left: 6px; }
   .tl-item { position: relative; padding: 0 0 32px 28px; }
@@ -171,6 +181,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
       <li><a href="#journey">Journey</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -209,8 +220,7 @@
       </div>
       <div class="facts">
         <div class="fact"><b>M1</b><span>Computer Science & Networks</span></div>
-        <div class="fact"><b>183 days</b><span>TryHackMe learning streak</span></div>
-        <div class="fact"><b>4 vendors</b><span>Cisco · Juniper · Huawei · Aruba logs parsed</span></div>
+        <div class="fact"><b>2 certifications</b><span>SOC Level 1 · Cyber Security 101 (TryHackMe)</span></div>
       </div>
     </div>
   </section>
@@ -292,8 +302,29 @@
     </div>
   </section>
 
+  <section id="certifications" class="reveal">
+    <div class="sec-head"><span class="sec-num">04.</span><h2>Certifications</h2></div>
+    <div class="certs">
+      <a class="cert" href="https://tryhackme.com/certificate/THM-WFFLO8LEDO" target="_blank" rel="noopener">
+        <span class="issuer">// TryHackMe</span>
+        <h3>SOC Level 1</h3>
+        <span class="meta">Issued May 2026 · Expires May 2029</span>
+        <span class="meta">SOC tools and operations · Network and web attacks</span>
+        <span class="id">ID: THM-WFFLO8LEDO</span>
+        <span class="verify">Verify credential ↗</span>
+      </a>
+      <a class="cert" href="https://tryhackme.com/certificate/THM-NHPMGXF7XA" target="_blank" rel="noopener">
+        <span class="issuer">// TryHackMe</span>
+        <h3>Cyber Security 101</h3>
+        <span class="meta">Issued January 2026 · Expires January 2029</span>
+        <span class="id">ID: THM-NHPMGXF7XA</span>
+        <span class="verify">Verify credential ↗</span>
+      </a>
+    </div>
+  </section>
+
   <section id="journey" class="reveal">
-    <div class="sec-head"><span class="sec-num">04.</span><h2>Journey</h2></div>
+    <div class="sec-head"><span class="sec-num">05.</span><h2>Journey</h2></div>
     <div class="timeline">
       <div class="tl-item now">
         <p class="tl-date">Now</p>
@@ -319,7 +350,7 @@
   </section>
 
   <section id="contact" class="contact reveal">
-    <p class="eyebrow">// 05. What's next?</p>
+    <p class="eyebrow">// 06. What's next?</p>
     <h2>Let's work together</h2>
     <p>I'm open to internships, collaborations and opportunities in cybersecurity, networking and AI. Feel free to reach out.</p>
     <div class="cta" style="justify-content:center">
