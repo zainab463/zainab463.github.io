@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zainab Miladi — Networks, Cybersecurity & AI</title>
+<meta name="description" content="Portfolio of Zainab Miladi — Master's student in Computer Science & Networks, focused on network security, SOC and AI-driven anomaly detection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0912;
+    --bg-2: #12101d;
+    --card: #161327;
+    --line: #2a2445;
+    --text: #e8e6f0;
+    --muted: #9a95b0;
+    --violet: #a855f7;
+    --violet-2: #7c3aed;
+    --violet-soft: rgba(168, 85, 247, 0.12);
+    --green: #4ade80;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Space Grotesk', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.18;
+    mask-image: radial-gradient(ellipse at top, black 20%, transparent 70%);
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10, 9, 18, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: var(--mono); font-weight: 600; color: var(--violet); }
+  .logo span { color: var(--muted); }
+  nav ul { display: flex; gap: 28px; list-style: none; font-size: 15px; }
+  nav ul a { color: var(--muted); transition: color .2s; }
+  nav ul a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .eyebrow { font-family: var(--mono); color: var(--violet); font-size: 14px; margin-bottom: 16px; }
+  h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+  h1 .accent { color: var(--violet); }
+  .lead { margin-top: 20px; color: var(--muted); font-size: 18px; max-width: 480px; }
+  .cta { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 10px; font-weight: 500; font-size: 15px;
+    border: 1px solid var(--line); transition: all .2s;
+  }
+  .btn.primary { background: var(--violet-2); border-color: var(--violet-2); color: #fff; }
+  .btn.primary:hover { background: var(--violet); border-color: var(--violet); }
+  .btn:not(.primary):hover { border-color: var(--violet); color: var(--violet); }
+
+  /* Terminal */
+  .terminal {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 30px 80px -20px rgba(124, 58, 237, 0.35);
+  }
+  .term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: #3a3456; }
+  .dot:nth-child(1) { background: #f87171; } .dot:nth-child(2) { background: #fbbf24; } .dot:nth-child(3) { background: var(--green); }
+  .term-title { margin-left: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .term-body { padding: 20px; font-family: var(--mono); font-size: 13.5px; min-height: 280px; white-space: pre-wrap; }
+  .prompt { color: var(--violet); }
+  .out { color: var(--muted); }
+  .ok { color: var(--green); }
+  .cursor { display: inline-block; width: 8px; height: 16px; background: var(--violet); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+  .sec-num { font-family: var(--mono); color: var(--violet); font-size: 15px; }
+  h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+  .sec-head::after { content: ""; flex: 1; height: 1px; background: var(--line); margin-left: 8px; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; }
+  .about p { color: var(--muted); margin-bottom: 16px; font-size: 17px; }
+  .about p strong { color: var(--text); font-weight: 500; }
+  .facts { display: grid; gap: 12px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .fact b { display: block; font-size: 22px; color: var(--violet); }
+  .fact span { color: var(--muted); font-size: 14px; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .skill-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .skill-card h3 { font-size: 17px; font-weight: 500; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .skill-card h3 .ic { font-family: var(--mono); color: var(--violet); font-size: 13px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-family: var(--mono); font-size: 12.5px; padding: 5px 10px; border-radius: 6px; background: var(--violet-soft); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.25); }
+
+  /* Projects */
+  .projects { display: grid; gap: 20px; }
+  .project {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px;
+    display: grid; grid-template-columns: 1fr auto; gap: 16px; transition: border-color .25s, transform .25s;
+  }
+  .project:hover { border-color: var(--violet); transform: translateY(-2px); }
+  .project .kind { font-family: var(--mono); font-size: 12.5px; color: var(--violet); margin-bottom: 6px; }
+  .project h3 { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+  .project p { color: var(--muted); margin-bottom: 14px; }
+  .project ul { list-style: none; color: var(--muted); font-size: 15px; margin-bottom: 16px; }
+  .project li::before { content: "▹ "; color: var(--violet); }
+  .project .link { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; align-self: start; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; transition: all .2s; }
+  .project:hover .link { color: var(--violet); border-color: var(--violet); }
+
+  /* Timeline */
+  .timeline { border-left: 1px solid var(--line); margin-left: 6px; }
+  .tl-item { position: relative; padding: 0 0 32px 28px; }
+  .tl-item::before { content: ""; position: absolute; left: -6px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--violet); }
+  .tl-item.now::before { background: var(--violet); box-shadow: 0 0 0 4px var(--violet-soft); }
+  .tl-date { font-family: var(--mono); font-size: 13px; color: var(--violet); }
+  .tl-item h3 { font-size: 18px; font-weight: 500; margin: 4px 0; }
+  .tl-item p { color: var(--muted); font-size: 15px; }
+
+  /* Contact */
+  .contact { text-align: center; padding: 96px 0; }
+  .contact h2 { font-size: 40px; margin-bottom: 14px; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 32px; font-size: 17px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 820px) {
+    .hero, .about { grid-template-columns: 1fr; }
+    .hero { padding-top: 56px; }
+    nav ul { display: none; }
+    .project { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .cursor { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">zainab<span>@miladi:~$</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">// Networks · Cybersecurity · AI</p>
+      <h1>Hi, I'm <span class="accent">Zainab Miladi</span>.</h1>
+      <p class="lead">Master's student in Computer Science & Networks. I build systems that watch networks, detect anomalies and help defenders act faster.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View my projects →</a>
+        <a class="btn" href="https://github.com/zainab463" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <div class="terminal" aria-label="Terminal introduction">
+      <div class="term-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="term-title">zainab@miladi: ~</span>
+      </div>
+      <div class="term-body" id="term"></div>
+    </div>
+  </header>
+
+  <section id="about" class="reveal">
+    <div class="sec-head"><span class="sec-num">01.</span><h2>About me</h2></div>
+    <div class="about">
+      <div>
+        <p>I'm currently pursuing a <strong>Master's degree (M1) in Computer Science & Networks</strong>, after graduating in <strong>Computer Systems & Networks Engineering</strong> from the Faculty of Sciences of Gabès, Tunisia.</p>
+        <p>I'm passionate about <strong>network security</strong>, <strong>SOC operations</strong> and <strong>AI applied to cybersecurity</strong>. For my final year project, I built an end-to-end system that collects logs from multi-vendor network devices and detects anomalies in real time with Machine Learning.</p>
+        <p>I keep sharpening my skills with hands-on labs on <strong>TryHackMe</strong>, and I'm open to internships, collaborations and opportunities in cybersecurity, networking and AI.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>M1</b><span>Computer Science & Networks</span></div>
+        <div class="fact"><b>183 days</b><span>TryHackMe learning streak</span></div>
+        <div class="fact"><b>4 vendors</b><span>Cisco · Juniper · Huawei · Aruba logs parsed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="sec-head"><span class="sec-num">02.</span><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skill-card">
+        <h3><span class="ic">[sec]</span> Security</h3>
+        <div class="tags"><span class="tag">Wireshark</span><span class="tag">Nmap</span><span class="tag">Burp Suite</span><span class="tag">Metasploit</span><span class="tag">Zabbix</span></div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="ic">[soc]</span> SOC</h3>
+        <div class="tags"><span class="tag">Wazuh</span><span class="tag">Splunk</span><span class="tag">ELK / Elastic</span><span class="tag">QRadar</span><span class="tag">Suricata</span><span class="tag">Snort</span><span class="tag">TheHive</span><span class="tag">Cortex</span><span class="tag">MISP</span><span class="tag">Zeek</span><span class="tag">VirusTotal</span></div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="ic">[net]</span> Networking & Systems</h3>
+        <div class="tags"><span class="tag">TCP/IP</span><span class="tag">VLAN</span><span class="tag">VPN</span><span class="tag">OSPF</span><span class="tag">Cisco</span><span class="tag">EVE-NG</span><span class="tag">rsyslog</span><span class="tag">Linux</span><span class="tag">Windows Server</span><span class="tag">PowerShell</span><span class="tag">Docker</span></div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="ic">[ai]</span> AI & Data</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Isolation Forest</span><span class="tag">pandas</span><span class="tag">Ollama</span><span class="tag">Mistral</span><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">Grafana</span></div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="ic">[dev]</span> Development</h3>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Flask</span><span class="tag">Streamlit</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">R</span><span class="tag">Git</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="sec-head"><span class="sec-num">03.</span><h2>Featured projects</h2></div>
+    <div class="projects">
+
+      <a class="project" href="https://github.com/zainab463/network-anomaly-detection" target="_blank" rel="noopener">
+        <div>
+          <p class="kind">// final year project · networks + AI</p>
+          <h3>Intelligent Network Anomaly Detection System</h3>
+          <p>An end-to-end, open-source platform that monitors a multi-vendor network and flags anomalies in real time.</p>
+          <ul>
+            <li>Multi-vendor lab (Cisco, Juniper, Huawei, Aruba) on EVE-NG, logs centralized with rsyslog</li>
+            <li>Python parsing pipeline with vendor auto-detection, stored in PostgreSQL</li>
+            <li>Hybrid detection: Isolation Forest + business rules, scored every 30 seconds</li>
+            <li>Grafana dashboards, email alerts and SONA, a local AI assistant (Mistral · Ollama · Flask)</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">PostgreSQL</span><span class="tag">Grafana</span><span class="tag">EVE-NG</span></div>
+        </div>
+        <span class="link">GitHub ↗</span>
+      </a>
+
+      <a class="project" href="https://github.com/zainab463/supermarket-markov-chain" target="_blank" rel="noopener">
+        <div>
+          <p class="kind">// probabilistic modeling</p>
+          <h3>Supermarket Customer Behavior Prediction</h3>
+          <p>An interactive app that models how customers move between aisles with a discrete-time Markov chain.</p>
+          <ul>
+            <li>Transition matrix built automatically from recorded customer paths</li>
+            <li>n-step prediction (π₀ · Pⁿ) and stationary distribution (πP = π)</li>
+          </ul>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">NumPy</span><span class="tag">NetworkX</span></div>
+        </div>
+        <span class="link">GitHub ↗</span>
+      </a>
+
+      <a class="project" href="https://github.com/zainab463/ecofashion-circular-platform" target="_blank" rel="noopener">
+        <div>
+          <p class="kind">// web development</p>
+          <h3>EcoFashion — Circular Fashion Platform</h3>
+          <p>A web platform to exchange, donate and recycle clothes, to reduce textile waste.</p>
+          <ul>
+            <li>Marketplace, partner associations, recycling and rewards pages</li>
+            <li>User dashboard and admin panel, responsive with light and dark themes</li>
+          </ul>
+          <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span></div>
+        </div>
+        <span class="link">GitHub ↗</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="journey" class="reveal">
+    <div class="sec-head"><span class="sec-num">04.</span><h2>Journey</h2></div>
+    <div class="timeline">
+      <div class="tl-item now">
+        <p class="tl-date">Now</p>
+        <h3>Master's degree (M1) — Computer Science & Networks</h3>
+        <p>Deepening network security, SOC and systems engineering.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">2026</p>
+        <h3>Graduate — Computer Systems & Networks Engineering</h3>
+        <p>Faculty of Sciences of Gabès (FSG), Tunisia. Final year project: intelligent network anomaly detection system.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">Internship</p>
+        <h3>Windows Server Administration & Automation</h3>
+        <p>Windows Server administration, GPO management and automation with PowerShell.</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-date">Community</p>
+        <h3>IEEE FSG · 4C FSG</h3>
+        <p>Active member of student tech clubs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact reveal">
+    <p class="eyebrow">// 05. What's next?</p>
+    <h2>Let's work together</h2>
+    <p>I'm open to internships, collaborations and opportunities in cybersecurity, networking and AI. Feel free to reach out.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn primary" href="https://github.com/zainab463" target="_blank" rel="noopener">Find me on GitHub →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Designed & built by Zainab Miladi · <span style="color:var(--violet)">●</span> online</div>
+</footer>
+
+<script>
+  const lines = [
+    { t: "cmd", s: "whoami" },
+    { t: "out", s: "Zainab Miladi — M1 Computer Science & Networks" },
+    { t: "cmd", s: "cat focus.txt" },
+    { t: "out", s: "network security · SOC · AI anomaly detection" },
+    { t: "cmd", s: "python detect.py --live" },
+    { t: "out", s: "[*] parsing logs: cisco · juniper · huawei · aruba" },
+    { t: "out", s: "[*] isolation forest scoring..." },
+    { t: "ok",  s: "[+] anomaly flagged: OSPF_NEIGHBOR_DOWN" },
+    { t: "cmd", s: "./status" },
+    { t: "ok",  s: "✔ open to opportunities" }
+  ];
+  const term = document.getElementById("term");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  const prompt = '<span class="prompt">zainab@miladi:~$</span> ';
+
+  function render(done, partial) {
+    let html = "";
+    done.forEach(l => {
+      html += l.t === "cmd" ? prompt + esc(l.s) + "\n" : '<span class="' + l.t + '">' + esc(l.s) + "</span>\n";
+    });
+    if (partial !== undefined) html += prompt + esc(partial);
+    else html += prompt;
+    term.innerHTML = html + '<span class="cursor"></span>';
+  }
+
+  if (reduce) {
+    render(lines);
+  } else {
+    const done = [];
+    let i = 0;
+    (function next() {
+      if (i >= lines.length) { render(done); return; }
+      const l = lines[i++];
+      if (l.t !== "cmd") { done.push(l); render(done); setTimeout(next, 380); return; }
+      let k = 0;
+      (function type() {
+        if (k <= l.s.length) { render(done, l.s.slice(0, k++)); setTimeout(type, 55); }
+        else { done.push(l); setTimeout(next, 250); }
+      })();
+    })();
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
